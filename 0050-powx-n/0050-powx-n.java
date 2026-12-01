@@ -10,12 +10,13 @@ class Solution {
                 ans *= x;
                 m = m - 1;
             } else {
-                m = m / 2;
+                m = m/2;
                 x = x * x;
+                
             }
         }
-        if(n < 0){
-            ans = 1.0/ans;
+        if (n < 0) {
+            ans = 1.0 / ans;
         }
         return ans;
     }
