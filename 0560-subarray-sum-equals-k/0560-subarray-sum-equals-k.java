@@ -2,22 +2,21 @@ class Solution {
     public int subarraySum(int[] nums, int k) {
         int n = nums.length;
         int count = 0;
-        int currSum = 0;
-        HashMap<Integer, Integer> hm = new HashMap<>();
-        hm.put(0, 1);
-        for (int i = 0; i < n; i++) {
-            currSum += nums[i];
-            int reqSum = currSum - k;
-            if (hm.containsKey(reqSum)) {
-                count += hm.get(reqSum);
+        int currsum =0;
+        HashMap<Integer,Integer> hm = new HashMap<>();
+        hm.put(0,1);
+        for(int i =0;i<n;i++){
+            currsum += nums[i];
+            int reqsum = currsum -k;
+            if(hm.containsKey(reqsum)){
+                count += hm.get(reqsum);
             }
-            if (hm.containsKey(currSum)) {
-                hm.put(currSum,hm.get(currSum) + 1);
-
-            } else {
-                hm.put(currSum, 1);
+            if(hm.containsKey(currsum)){
+                hm.put(currsum,hm.get(currsum)+1);
             }
-        }
-        return count;
+            else{
+                hm.put(currsum,1);
+            }
+        }return count;
     }
 }
