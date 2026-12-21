@@ -1,19 +1,19 @@
 class Solution {
     public int maxProduct(int[] nums) {
         int n = nums.length;
-        int pre = 1;
-        int suf = 1;
-        int max = Integer.MIN_VALUE;
-        for(int i =0;i<n;i++){
-            if(pre == 0){
-                 pre = 1;
-            }
-            if(suf == 0){
-                 suf = 1;
-            }
-            pre = pre * nums[i];
-            suf = suf * nums[n-i-1];
-            max = Math.max(max,Math.max(pre,suf));
-        }return max;
+        int preProd = 1;
+        int sufProd = 1;
+        int maxprod = Integer.MIN_VALUE;
+        for (int i = 0; i < n; i++) {
+            if (preProd == 0)
+                preProd = 1;
+            if (sufProd == 0)
+                sufProd = 1;
+
+            preProd *= nums[i];
+            sufProd *= nums[n - i - 1]; // gets the last index in decresing order
+            maxprod = Math.max(maxprod, Math.max(preProd, sufProd));
+        }
+        return maxprod;
     }
 }
