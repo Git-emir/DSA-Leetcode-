@@ -13,6 +13,7 @@ class Solution {
                 hm.put(ss, new ArrayList<>());
             }
             hm.get(ss).add(s);
-        }return new ArrayList<>(hm.values());
+        }
+        return new ArrayList<>(hm.values());
     }
 }
